@@ -1,0 +1,697 @@
+/* Your classes start with factx- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(factx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(factx);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.factx-page,
+.factx-ask {
+    --factx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --factx-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.factx-page, .factx-ask) {
+    --factx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.factx-page :is(button, h2, h3, h4),
+[role='dialog']:has(.factx-ask) :is(button, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.factx-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.factx-page .factx-text,
+[role='dialog']:has(.factx-ask) .factx-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.factx-page,
+.factx-stack,
+.factx-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.factx-stack > * > * {
+    min-width: 0;
+}
+.factx-stack :is(.factx-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.factx-stack :is(.factx-list, .factx-items, .factx-presets, .factx-picks, .factx-order) + button,
+.factx-stack :is(.factx-list, .factx-presets) + form {
+    margin-top: 0.75rem;
+}
+.factx-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.factx-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .factx-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.factx-part {
+    animation: factx-in 160ms ease-out;
+}
+@keyframes factx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.factx-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.factx-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--factx-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.factx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.factx-tab:hover,
+.factx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.factx-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.factx-quiet {
+    color: var(--factx-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.factx-wrong {
+    color: var(--factx-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.factx-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.factx-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.factx-dot-good {
+    background: #3fb27f;
+}
+.factx-dot-warn {
+    background: #d99a2b;
+}
+.factx-dot-bad {
+    background: var(--destructive);
+}
+.factx-problem,
+.factx-bar,
+.factx-row,
+.factx-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.factx-bar > :is(input, div):first-child,
+.factx-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.factx-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.factx-grow > .factx-tag {
+    margin-inline: 0.75rem;
+}
+.factx-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.factx-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--factx-quiet);
+}
+.factx-number {
+    min-width: 1.75rem;
+    color: var(--factx-quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.factx-small,
+.factx-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.factx-stack > .factx-small {
+    align-self: start;
+}
+.factx-small:hover:enabled,
+.factx-picks button:hover:enabled,
+.factx-presets button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.factx-small:active:enabled,
+.factx-picks button:active:enabled,
+.factx-presets button:active:enabled,
+.factx-plain:active:enabled {
+    transform: scale(0.97);
+}
+.factx-small:disabled,
+.factx-picks button:disabled,
+.factx-presets button:disabled,
+.factx-plain:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.factx-picks button[aria-pressed='true'],
+.factx-presets button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.factx-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.factx-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--factx-quiet);
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.factx-plain:hover:enabled {
+    color: var(--foreground);
+}
+.factx-plain svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Choices as cards: presets and the parts of the world */
+.factx-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+.factx-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+/* Lists */
+.factx-list li,
+.factx-order li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.factx-list li:first-child,
+.factx-order li:first-child,
+.factx-items li:first-child {
+    border-top: 0;
+}
+.factx-list .factx-dot {
+    margin: 0;
+}
+.factx-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.factx-order li {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+.factx-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.factx-head .factx-grow {
+    display: flex;
+    flex-direction: column;
+}
+.factx-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.factx-was {
+    color: var(--factx-quiet);
+    text-decoration: line-through;
+}
+.factx-level {
+    min-width: 9rem;
+}
+.factx-diff h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.factx-diff p {
+    overflow-wrap: anywhere;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.factx-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.factx-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.factx-facts dt {
+    color: var(--factx-quiet);
+    font-size: 0.875rem;
+}
+.factx-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.factx-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.factx-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.factx-fields {
+    padding-inline: 1.25rem;
+    animation: factx-in 160ms ease-out;
+}
+.factx-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .factx-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.factx-about {
+    min-width: 0;
+}
+.factx-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.factx-control {
+    min-width: 0;
+}
+.factx-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.factx-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.factx-save > span:first-child {
+    margin-inline-end: auto;
+}
+.factx-code,
+.factx-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.factx-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .factx-page *,
+    .factx-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.factx-page button,
+.factx-ask button {
+    min-height: 2.5rem;
+}
+.factx-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+/* Lists of worlds, people, mods */
+.factx-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.factx-rows > li:first-child {
+    border-top: 0;
+}
+.factx-row > .factx-dot {
+    margin: 0;
+}
+.factx-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.factx-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.factx-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.factx-line > label {
+    font-weight: 500;
+}
+.factx-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.factx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.factx-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.factx-colour {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.factx-stack :is(.factx-row, .factx-rows, .factx-facts, .factx-bar, .factx-line, .factx-moving) + :not(.factx-ask > *, .factx-stack > *, .factx-rows > *, .factx-row > *, .factx-grow > *) {
+    margin-top: 0.75rem;
+}
+/* On both sides: another extension may give the number a direction of its own. */
+.factx-title > .factx-tag {
+    margin-inline: 0.75rem;
+}
+.factx-line > .factx-quiet {
+    margin-top: 0;
+}
+.factx-short {
+    max-width: 26rem;
+}
+.factx-stack :is([role='alert'], button) + :is(.factx-quiet, .factx-picks, .factx-ask):not(.factx-ask > *, .factx-row > *, .factx-bar > *),
+.factx-ask > .factx-ask {
+    margin-top: 0.75rem;
+}
+.factx-short > input {
+    flex-basis: 17rem;
+}
+
+/* What is being done right now, above every tab */
+.factx-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.875rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.factx-now > .factx-dot {
+    margin: 0;
+}
+.factx-meter {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+/* The browser draws the part that is empty so light that nothing looks like everything. */
+.factx-page progress {
+    appearance: none;
+    background: var(--border);
+}
+.factx-page progress::-webkit-progress-bar {
+    background: var(--border);
+}
+.factx-page progress::-webkit-progress-value {
+    background: var(--primary);
+}
+.factx-page progress::-moz-progress-bar {
+    background: var(--primary);
+}
+.factx-presets {
+    margin-bottom: 0.75rem;
+}
+.factx-picks + .factx-presets {
+    margin-top: 0.75rem;
+}
+.factx-draw {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+.factx-lines {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    max-width: 48rem;
+}
+/* The panel hides the mark of a list that opens; without it nobody sees that it does. */
+.factx-more {
+    border-top: 1px solid var(--border);
+}
+.factx-more > summary {
+    display: list-item;
+    padding-block: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: disclosure-closed inside;
+}
+.factx-more[open] > summary {
+    list-style-type: disclosure-open;
+}
+.factx-area {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    resize: vertical;
+}
+.factx-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    background: var(--border);
+}
+.factx-figure figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+.factx-page :is(a, summary, button, input, textarea):focus-visible,
+.factx-ask :is(a, button, input):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* The land: how often, how large, how rich. On a phone each field says what it is. */
+.factx-table > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1.4fr) repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+.factx-table > div:first-child {
+    border-top: 0;
+}
+.factx-table-head {
+    color: var(--factx-quiet);
+    font-size: 0.8125rem;
+}
+.factx-table [role='rowheader'] {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+    .factx-table .factx-table-head {
+        display: none;
+    }
+    .factx-table > div {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .factx-table > div:nth-child(2) {
+        border-top: 0;
+    }
+    .factx-table [role='rowheader'] {
+        grid-column: 1 / -1;
+    }
+    .factx-table [role='cell']:not(:empty)::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.25rem;
+        color: var(--factx-quiet);
+        font-size: 0.8125rem;
+    }
+}
+@media (min-width: 1100px) {
+    .factx-wide {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    /* The picture stays in sight while the values beside it are changed. */
+    .factx-side {
+        position: sticky;
+        top: 1rem;
+    }
+}

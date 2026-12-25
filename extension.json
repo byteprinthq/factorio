@@ -1,0 +1,41 @@
+{
+  "id": "factorio",
+  "name": "Factorio",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Factorio server needs in one place: settings as a form, new maps with a real preview, saves with a way back, players, mods from the portal, versions and planned restarts.",
+  "provider": "Factorio\\FactorioProvider",
+  "autoload": {
+    "Factorio\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "factx",
+    "screens": [
+      {
+        "id": "main",
+        "area": "server",
+        "path": "factorio",
+        "permission": [
+          "ext.factorio.view"
+        ],
+        "nav": {
+          "label": "Factorio",
+          "icon": "cog",
+          "order": 46
+        },
+        "when": {
+          "runtime": true
+        }
+      }
+    ]
+  }
+}

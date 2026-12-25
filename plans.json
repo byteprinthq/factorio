@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "games": [
+    "factorio"
+  ],
+  "tab": "overview",
+  "closing": "stays",
+  "limits": {
+    "copies": {
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "default": 0,
+      "unit": "",
+      "none": 0
+    },
+    "version": {
+      "type": "switch",
+      "default": true
+    },
+    "mods": {
+      "type": "switch",
+      "default": true
+    }
+  }
+}
